@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Photo Privacy Cleaner by SWC</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <h1>Photo Privacy Cleaner by SWC</h1>
+      <p class="tagline">Remove hidden metadata from photos before you share</p>
+    </header>
+
+    <main class="content">
+      <section class="uploader card">
+        <div class="dropzone" id="dropzone">
+          <input type="file" id="fileInput" accept="image/*" multiple hidden>
+          <div class="dz-inner">
+            <div class="icon">📸</div>
+            <h2>Drop images here</h2>
+            <p>or <button class="btn ghost" id="browseBtn" type="button">choose files</button></p>
+            <p class="hint">We process images on your device only</p>
+          </div>
+        </div>
+
+        <div class="options">
+          <label class="toggle">
+            <input type="checkbox" id="resizeToggle">
+            <span>Optionally resize long edge to</span>
+          </label>
+          <select id="resizeSelect" disabled>
+            <option value="0">No resize</option>
+            <option value="4096">4096 px</option>
+            <option value="3072">3072 px</option>
+            <option value="2048" selected>2048 px</option>
+            <option value="1280">1280 px</option>
+          </select>
+
+          <label class="range-label">JPEG quality
+            <input type="range" id="qualityRange" min="60" max="95" value="90">
+            <span id="qualityValue">90</span>
+          </label>
+
+          <button class="btn primary" id="cleanAllBtn" type="button" disabled>Clean selected</button>
+          <button class="btn" id="downloadAllBtn" type="button" disabled>Download all</button>
+          <button class="btn ghost" id="clearBtn" type="button" disabled>Clear</button>
+        </div>
+      </section>
+
+      <section class="gallery" id="gallery"></section>
+    </main>
+
+    <footer class="footer">
+      <p>Built with privacy in mind. All processing happens in your browser.</p>
+    </footer>
+  </div>
+
+  <template id="itemTemplate">
+    <article class="item card">
+      <div class="thumbs">
+        <figure>
+          <img class="thumb before" alt="before preview">
+          <figcaption>Original</figcaption>
+        </figure>
+        <span class="arrow">→</span>
+        <figure>
+          <img class="thumb after" alt="after preview">
+          <figcaption>Cleaned</figcaption>
+        </figure>
+      </div>
+
+      <div class="meta">
+        <div class="title"></div>
+        <div class="stats">
+          <span class="size before"></span>
+          <span class="size after"></span>
+          <span class="saving"></span>
+        </div>
+        <div class="actions">
+          <label class="check">
+            <input type="checkbox" class="selectItem">
+            <span>Select</span>
+          </label>
+          <button class="btn small" data-action="clean">Clean</button>
+          <button class="btn small" data-action="download" disabled>Download</button>
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
