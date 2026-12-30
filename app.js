@@ -218,3 +218,15 @@ function init(){
 }
 
 document.addEventListener('DOMContentLoaded', init);
+
+// Sharing preset
+;(() => {
+  const field = id => document.getElementById(id);
+  const control = field('toolExtra');
+  control.addEventListener('click', () => {
+    if (!field('resizeToggle').checked) field('resizeToggle').click();
+    field('resizeSelect').value = '1280';
+    field('qualityRange').value = '80';
+    field('qualityRange').dispatchEvent(new Event('input'));
+  });
+})();

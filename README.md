@@ -15,3 +15,6 @@ Open `index.html` in any modern browser.
 ## Deploy
 Push the repository to GitHub and enable GitHub Pages in repository settings for a quick static site.
 
+## Tool update
+
+Enable 1280 px resizing with 80% JPEG quality for photo sharing.
